@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOM41L</title>
+
+    <style>
+        :root {
+            --bg-primary: #FAF5F0;   /* پس‌زمینه سفید گرم / Cloud Dancer */
+            --bg-secondary: #F1E8DF; /* سطح نرم برای تفکیک بصری */
+            --accent-mocha: #A47864; /* رنگ تاکیدی موکا */
+            --text-espresso: #27272A;/* رنگ متن تیره */
+            --text-muted: #57534E;   /* رنگ متن ثانویه */
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-espresso);
+            font-family: "Georgia", serif;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--text-espresso);
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 72px;
+            height: 3px;
+            background-color: var(--accent-mocha);
+            margin: 14px auto 0;
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 24px;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        ul {
+            font-size: 24px;
+            list-style-position: inside;
+            padding: 18px 24px;
+            max-width: 420px;
+            margin: 20px auto 32px;
+            background-color: var(--bg-secondary);
+            border: 1px solid rgba(164, 120, 100, 0.25);
+            border-radius: 14px;
+            color: var(--text-espresso);
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li::marker {
+            color: var(--accent-mocha);
+        }
+
+        img {
+            display: block;
+            margin: 24px auto 12px;
+            width: 400px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid rgba(164, 120, 100, 0.35);
+            box-shadow: 0 12px 28px rgba(39, 39, 42, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        img:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-mocha);
+        }
+
+        .spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100dvh;
+            pointer-events: none;
+            background: radial-gradient(
+                circle 220px at var(--x, 50%) var(--y, 50%),
+                transparent 0%,
+                rgba(39, 39, 42, 0.22) 100%
+            );
+        }
+
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background-color: var(--bg-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+
+        #welcome-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #welcome-screen.hidden {
+            display: none;
+        }
+
+        #welcome-screen h1 {
+            font-size: clamp(32px, 7vw, 52px);
+            padding: 0 20px;
+            margin: 0;
+        }
+
+        #welcome-screen h1::after {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="welcome-screen">
+        <h1>Welcome to KOM41L</h1>
+    </div>
+
+    <h1>This is my website</h1>
+
+    <p>I will update this website every time.</p>
+    <p>My name is Komail Haidary. I am into learning new things, and I am studying at University of the People.</p>
+    <p>I made this website to share my thoughts and experiences with the world.</p>
+
+    <p>Things that I really love:</p>
+    <ul>
+        <li>Learning new things</li>
+        <li>Reading books</li>
+        <li>Playing football</li>
+        <li>Watching movies</li>
+    </ul>
+
+    <!-- بخش تلگرام -->
+    <a href="https://t.me/Komail_Echoes" target="_blank">
+        <img src="telegram.jpg" alt="Komail Echoes Telegram">
+    </a>
+    <p>Click the picture to visit my Telegram channel!</p>
+
+    <!-- بخش اینستاگرام -->
+    <a href="https://www.instagram.com/komailhaidary?evlk=cXdqbTcyeWtpeWJ6&utm_source=qr" target="_blank">
+        <img src="Komail12.jpg" alt="Komail Haidary Instagram">
+    </a>
+    <p>Click the picture to visit my Instagram!</p>
+
+    <div class="spotlight"></div>
+
+    <script>
+        (function () {
+            const welcomeScreen = document.getElementById("welcome-screen");
+            let started = false;
+
+            function startWelcomeTimer() {
+                if (started || !welcomeScreen) return;
+                started = true;
+
+                setTimeout(function () {
+                    welcomeScreen.classList.add("fade-out");
+
+                    setTimeout(function () {
+                        welcomeScreen.classList.add("hidden");
+                    }, 850);
+                }, 3000);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", startWelcomeTimer);
+            } else {
+                startWelcomeTimer();
+            }
+
+            window.addEventListener("load", startWelcomeTimer);
+        })();
+
+        const spotlight = document.querySelector(".spotlight");
+
+        function updateSpotlight(x, y) {
+            spotlight.style.setProperty("--x", x + "px");
+            spotlight.style.setProperty("--y", y + "px");
+        }
+
+        document.addEventListener("mousemove", function (event) {
+            updateSpotlight(event.clientX, event.clientY);
+        });
+
+        document.addEventListener("touchmove", function (event) {
+            if (event.touches.length > 0) {
+                updateSpotlight(event.touches[0].clientX, event.touches[0].clientY);
+            }
+        });
+    </script>
+</body>
+</html>
