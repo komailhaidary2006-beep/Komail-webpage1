@@ -5,228 +5,444 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>KOM41L</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-gunmetal: #181A1F;
-            --bg-gunmetal-elevated: #22262E;
-            --fog-silver: #C8CDD2;
-            --molten-orange: #FF5A1F;
+            --black: #05070D;
+            --navy: #0B1426;
+            --navy-2: #12203B;
+            --cream: #F3EDE0;
+            --cream-dim: #BFB8A8;
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-strong: rgba(255, 255, 255, 0.10);
+            --glass-border: rgba(243, 237, 224, 0.16);
+            --serif: "Playfair Display", "Georgia", serif;
+            --sans: "DM Sans", "Segoe UI", Arial, sans-serif;
         }
+
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
-            background-color: var(--bg-gunmetal);
-            color: var(--molten-orange);
-            font-family: "Georgia", serif;
-            font-size: 22px;
+            color: var(--cream);
+            font-family: var(--sans);
+            font-size: 18px;
             text-align: center;
+            background:
+                radial-gradient(ellipse at 15% 0%, #172c52 0%, transparent 55%),
+                radial-gradient(ellipse at 95% 100%, #0f2040 0%, transparent 50%),
+                var(--black);
+            background-attachment: fixed;
+            min-height: 100vh;
         }
 
-        .page {
-            display: none;
-            padding: 40px 20px 150px;
-        }
-
-        .page.active {
-            display: block;
-            animation: pageIn 0.4s ease;
-        }
-
+        .page { display: none; padding: 40px 20px 150px; }
+        .page.active { display: block; animation: pageIn 0.5s ease; }
         @keyframes pageIn {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(14px); }
             to   { opacity: 1; transform: translateY(0); }
         }
 
         h1 {
-            color: var(--molten-orange);
-            font-size: clamp(30px, 8vw, 48px);
-            margin-bottom: 16px;
+            font-family: var(--serif);
+            font-size: clamp(32px, 8vw, 52px);
+            font-weight: 700;
+            margin: 0 0 16px;
         }
-
         h1::after {
             content: "";
             display: block;
-            width: 72px;
-            height: 3px;
-            background-color: var(--molten-orange);
+            width: 64px; height: 2px;
+            background: var(--cream);
+            opacity: 0.6;
             margin: 14px auto 0;
-            border-radius: 2px;
+        }
+        h2 {
+            font-family: var(--serif);
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 500;
+            margin: 40px 0 12px;
         }
 
-        p {
-            font-size: clamp(18px, 4.5vw, 24px);
-            max-width: 720px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+        p { font-size: clamp(16px, 4vw, 19px); line-height: 1.7; color: var(--cream-dim); max-width: 680px; margin: 12px auto; }
+        a { color: var(--cream); }
 
         ul {
-            font-size: clamp(18px, 4.5vw, 24px);
             list-style-position: inside;
             padding: 18px 24px;
-            max-width: 420px;
+            max-width: 440px;
             margin: 20px auto 32px;
-            background-color: var(--bg-gunmetal-elevated);
-            border: 1px solid rgba(255, 90, 31, 0.35);
-            border-radius: 14px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            font-size: clamp(16px, 4vw, 19px);
+        }
+        li { margin: 10px 0; }
+        li::marker { color: var(--cream); }
+
+        .hint { font-size: 15px; color: var(--cream-dim); }
+
+        /* ---------- Home ---------- */
+        .wrap { max-width: 960px; margin: 0 auto; text-align: left; }
+
+        .hero {
+            min-height: calc(100dvh - 240px);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: var(--cream-dim);
+            margin-bottom: 18px;
+        }
+        h1.hero-title {
+            font-size: clamp(44px, 13vw, 100px);
+            line-height: 1.02;
+            font-style: italic;
+            background: linear-gradient(180deg, #ffffff 10%, #cfc7b2 100%);
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+        h1.hero-title::after { display: none; }
+        .tagline { font-size: clamp(16px, 4vw, 21px); letter-spacing: 0.04em; margin-bottom: 28px; }
+
+        .btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        .btn {
+            font-family: var(--sans);
+            font-size: 15px; font-weight: 500;
+            color: var(--cream);
+            background: var(--glass-strong);
+            border: 1px solid var(--glass-border);
+            padding: 12px 26px;
+            border-radius: 999px;
+            cursor: pointer;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.16); }
+
+        .section-label {
+            font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--cream-dim);
+            margin: 70px 0 18px;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .section-label::after { content: ""; flex: 1; height: 1px; background: var(--glass-border); }
+
+        .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+        .fact {
+            padding: 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+        .fact .k { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-dim); }
+        .fact .v { font-family: var(--serif); font-size: 22px; margin-top: 8px; }
+
+        .about {
+            padding: 28px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+        .about p { margin: 0 0 14px; max-width: none; font-size: clamp(16px, 4vw, 19px); }
+        .about p:last-child { margin-bottom: 0; }
+        .about p:first-child { color: var(--cream); font-size: clamp(18px, 4.5vw, 23px); font-family: var(--serif); line-height: 1.55; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chip {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            font-size: 15px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
         }
 
-        li { margin: 8px 0; }
-        li::marker { color: var(--molten-orange); }
+        /* ---------- عکس‌های شیشه‌ای ---------- */
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        @media (min-width: 620px) {
+            .glass-grid .glass-photo:nth-child(2) { margin-top: 48px; }
+        }
 
-        img {
+        .glass-photo {
+            position: relative;
             display: block;
-            margin: 24px auto 12px;
-            width: 400px;
-            max-width: 100%;
-            height: auto;
-            border-radius: 12px;
-            border: 2px solid rgba(200, 205, 210, 0.25);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            aspect-ratio: 4 / 5;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--navy-2);
         }
+        .glass-photo:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6); }
+        .glass-photo img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+            margin: 0; border: none; box-shadow: none; border-radius: 0;
+        }
+        .glass-photo .cap {
+            position: absolute; left: 12px; right: 12px; bottom: 12px;
+            padding: 14px 18px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(8, 14, 28, 0.45);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            backdrop-filter: blur(16px) saturate(140%);
+            color: var(--cream);
+            text-align: left;
+        }
+        .glass-photo .cap b { font-family: var(--serif); font-size: 19px; font-weight: 500; display: block; }
+        .glass-photo .cap small { color: var(--cream-dim); font-size: 13px; }
+        .glass-photo .cap .arrow { font-size: 22px; }
 
-        /* --- صفحه‌ی خوش‌آمدگویی --- */
+        .glass-photo.single { max-width: 340px; margin: 24px auto; }
+
+        /* ---------- خوش‌آمدگویی ---------- */
         #welcome-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            height: 100dvh;
-            background-color: var(--bg-gunmetal);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100vh; height: 100dvh;
+            background: radial-gradient(ellipse at center, #12203B 0%, var(--black) 75%);
+            display: flex; justify-content: center; align-items: center;
             z-index: 9999;
-            opacity: 1;
             transition: opacity 0.8s ease, visibility 0.8s ease;
         }
-
-        #welcome-screen.fade-out {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
+        #welcome-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
         #welcome-screen.hidden { display: none; }
-
         #welcome-screen .welcome-text {
-            font-family: Arial, sans-serif;
-            font-size: clamp(3rem, 10vw, 5rem);
-            font-weight: 900;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: clamp(2.6rem, 10vw, 5rem);
+            font-weight: 700;
             color: transparent;
-            -webkit-text-stroke: 2px var(--molten-orange);
-            background: linear-gradient(90deg, var(--molten-orange), #ff8c5a, #ffb38a, var(--molten-orange));
+            background: linear-gradient(90deg, #8d97ad, #ffffff, #F3EDE0, #8d97ad);
             background-size: 300% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
+            -webkit-background-clip: text; background-clip: text;
             animation: welcomeGradient 4s linear infinite;
         }
-
         @keyframes welcomeGradient {
             0%   { background-position: 0% 50%; }
             100% { background-position: 300% 50%; }
         }
 
-        /* --- نوار پایین: شیشه‌ای سیاه (سبک ونوم) --- */
+        /* ---------- گالری ---------- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+            max-width: 900px;
+            margin: 24px auto;
+        }
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            overflow: hidden;
+            cursor: pointer;
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            transition: filter 0.4s ease, opacity 0.4s ease, transform 0.3s ease, border-color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(243, 237, 224, 0.5); }
+        .photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: var(--navy); }
+        .photo-fallback {
+            width: 100%; aspect-ratio: 3 / 4;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--serif); font-size: 60px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+        }
+        .card .name { font-family: var(--serif); font-size: 18px; padding: 12px 8px; }
+        .card .info {
+            display: none; text-align: left;
+            font-size: 16px; line-height: 1.7;
+            padding: 0 16px 18px;
+            color: var(--cream-dim);
+        }
+        .gallery.has-selection .card:not(.selected) { filter: blur(7px); opacity: 0.4; }
+        .card.selected {
+            grid-column: 1 / -1;
+            max-width: 480px; justify-self: center;
+            border-color: rgba(243, 237, 224, 0.55);
+            box-shadow: 0 0 40px rgba(143, 168, 216, 0.25);
+            cursor: default;
+        }
+        .card.selected .info { display: block; }
+
+        /* ---------- افکار و موزیک ---------- */
+        .thought {
+            max-width: 620px; margin: 16px auto; padding: 18px 22px;
+            text-align: left;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-left: 3px solid var(--cream);
+            border-radius: 18px;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+        .thought .date { font-size: 13px; letter-spacing: 0.15em; color: var(--cream-dim); margin-bottom: 6px; }
+        .thought .text { font-size: 18px; line-height: 1.65; }
+
+        .track {
+            max-width: 560px; margin: 14px auto; padding: 16px 18px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px; text-align: left;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+        .track .title { font-family: var(--serif); font-size: 19px; }
+        .track .artist { font-size: 14px; color: var(--cream-dim); margin-bottom: 10px; }
+        .track audio { width: 100%; }
+
+        /* ---------- نوار پایین ---------- */
         .tab-bar {
             position: fixed;
-            left: 12px;
-            right: 12px;
+            left: 10px; right: 10px;
             bottom: calc(12px + env(safe-area-inset-bottom));
-            max-width: 560px;
-            margin: 0 auto;
-            box-sizing: border-box;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 6px 8px;
-            border-radius: 30px;
-            background: rgba(0, 0, 0, 0.55);
+            max-width: 620px; margin: 0 auto;
+            display: flex; justify-content: space-around;
+            padding: 10px 4px 8px;
+            border-radius: 32px;
+            background: rgba(5, 8, 16, 0.6);
             -webkit-backdrop-filter: blur(22px) saturate(160%);
             backdrop-filter: blur(22px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow:
-                0 10px 40px rgba(0, 0, 0, 0.7),
-                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(243, 237, 224, 0.14);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
             z-index: 500;
             overflow: hidden;
         }
-
-        /* نور متحرک روی لبه‌ی بالا */
         .tab-bar::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -40%;
-            width: 40%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--molten-orange), transparent);
+            content: ""; position: absolute; top: 0; left: -40%;
+            width: 40%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cream), transparent);
             animation: shine 3.5s linear infinite;
         }
-
-        @keyframes shine {
-            to { left: 100%; }
-        }
+        @keyframes shine { to { left: 100%; } }
 
         .tab-bar button {
-            flex: 1;
-            background: none;
-            border: none;
-            color: rgba(200, 205, 210, 0.65);
-            font-size: 10px;
-            font-family: Arial, sans-serif;
-            letter-spacing: 0.4px;
+            flex: 1; background: none; border: none;
+            color: rgba(191, 184, 168, 0.7);
+            font-size: 10px; font-family: var(--sans);
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 0;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 4px; padding: 2px 0;
             -webkit-tap-highlight-color: transparent;
             transition: color 0.3s ease;
         }
-
         .orb {
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 42px; height: 42px;
+            display: flex; align-items: center; justify-content: center;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             transition: transform 0.18s ease-out, background 0.3s ease, box-shadow 0.3s ease;
             will-change: transform;
         }
-
         .orb svg {
-            width: 22px;
-            height: 22px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+            width: 21px; height: 21px;
+            fill: none; stroke: currentColor;
+            stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
         }
-
-        /* آیکون فعال: حباب سیاه زنده مثل ونوم */
         .tab-bar button.active { color: #fff; }
-
         .tab-bar button.active .orb {
             background: #000;
-            border-color: var(--molten-orange);
-            box-shadow:
-                0 0 14px rgba(255, 90, 31, 0.7),
-                0 0 30px rgba(255, 90, 31, 0.3),
-                inset 0 0 10px rgba(255, 90, 31, 0.25);
+            border-color: var(--cream);
+            box-shadow: 0 0 14px rgba(243, 237, 224, 0.5), 0 0 30px rgba(143, 168, 216, 0.3), inset 0 0 10px rgba(243, 237, 224, 0.2);
             animation: symbiote 3s ease-in-out infinite;
         }
-
         @keyframes symbiote {
-            0%, 100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+            0%, 100% { border-radius: 50%; }
             25%      { border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%; }
             50%      { border-radius: 42% 58% 45% 55% / 55% 45% 58% 42%; }
             75%      { border-radius: 52% 48% 40% 60% / 60% 40% 52% 48%; }
+        }
+        @media (max-width: 420px) {
+            .orb { width: 36px; height: 36px; }
+            .orb svg { width: 18px; height: 18px; }
+            .tab-bar button { font-size: 9px; }
+        }
+
+        /* ---------- کاسه‌ی غذا ---------- */
+        #bowl {
+            position: fixed;
+            left: 16px;
+            bottom: calc(112px + env(safe-area-inset-bottom));
+            width: 74px; height: 40px;
+            z-index: 440;
+            pointer-events: none;
+        }
+        #bowl svg { width: 100%; height: 100%; }
+
+        /* ---------- گربه ---------- */
+        #cat {
+            position: fixed; top: 0; left: 0;
+            width: 100px; height: 80px;
+            z-index: 450;
+            pointer-events: none;
+            will-change: transform;
+        }
+        #cat .flip { width: 100%; height: 100%; }
+        #cat svg { width: 100%; height: 100%; overflow: visible; }
+
+        #cat .bubble {
+            position: absolute;
+            top: -34px; left: -6px;
+            padding: 5px 12px;
+            border-radius: 14px;
+            background: var(--cream);
+            color: var(--navy);
+            font: 700 13px var(--sans);
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(6px) scale(0.9);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        #cat .bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+
+        #cat .body-bob { animation: bob 0.45s ease-in-out infinite; }
+        #cat.resting .body-bob, #cat.eating .body-bob { animation: none; }
+        #cat .tail { transform-origin: 80px 46px; animation: wag 0.9s ease-in-out infinite alternate; }
+        #cat .leg { transform-origin: center top; animation: step 0.45s ease-in-out infinite alternate; }
+        #cat .leg.b { animation-delay: -0.22s; }
+        #cat.resting .leg, #cat.eating .leg { animation: none; }
+        #cat .head { transform-origin: 40px 50px; }
+        #cat.eating .head { animation: eat 0.55s ease-in-out infinite alternate; }
+        #cat .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+
+        @keyframes bob  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+        @keyframes wag  { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+        @keyframes step { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+        @keyframes eat  { from { transform: rotate(-16deg); } to { transform: rotate(-30deg); } }
+        @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            #cat, #bowl { display: none; }
         }
     </style>
 </head>
@@ -235,22 +451,46 @@
         <div class="welcome-text">Welcome to K0M41L</div>
     </div>
 
-    <!-- صفحه‌ی اصلی -->
+    <!-- Home -->
     <div id="home" class="page active">
-        <h1>This is my website</h1>
-        <p> Komail Haidary.</p>
-        <p>I made this website to share my thoughts and experiences with the world.</p>
+        <div class="wrap">
+            <section class="hero">
+                <div class="eyebrow" id="home-eyebrow"></div>
+                <h1 class="hero-title" id="home-title"></h1>
+                <p class="tagline" id="home-tagline"></p>
+                <div class="btn-row">
+                    <button class="btn" data-goto="thoughts">My thoughts</button>
+                    <button class="btn" data-goto="music">My music</button>
+                </div>
+            </section>
 
+            <div class="section-label">At a glance</div>
+            <div class="facts" id="home-facts"></div>
 
-        <a href="https://t.me/Komail_Echoes" target="_blank">
-            <img src="telegram.jpg" alt="Komail Echoes Telegram">
-        </a>
-        <p>Click the picture to visit my Telegram channel!</p>
+            <div class="section-label">About me</div>
+            <div class="about" id="home-text"></div>
 
-        <a href="https://www.instagram.com/komailhaidary?evlk=cXdqbTcyeWtpeWJ6&utm_source=qr" target="_blank">
-            <img src="insta.jpg" alt="Komail Haidary Instagram">
-        </a>
-        <p>Click the picture to visit my Instagram!</p>
+            <div class="section-label">Things I love</div>
+            <div class="chips" id="home-loves"></div>
+
+            <div class="section-label">Find me online</div>
+            <div class="glass-grid">
+                <a class="glass-photo" href="https://t.me/Komail_Echoes" target="_blank">
+                    <img src="telegram.jpg" alt="Komail Echoes Telegram">
+                    <div class="cap">
+                        <div><b>Komail Echoes</b><small>Telegram channel</small></div>
+                        <span class="arrow">↗</span>
+                    </div>
+                </a>
+                <a class="glass-photo" href="https://www.instagram.com/komailhaidary?evlk=cXdqbTcyeWtpeWJ6&utm_source=qr" target="_blank">
+                    <img src="insta.jpg" alt="Komail Haidary Instagram">
+                    <div class="cap">
+                        <div><b>@komailhaidary</b><small>Instagram</small></div>
+                        <span class="arrow">↗</span>
+                    </div>
+                </a>
+            </div>
+        </div>
     </div>
 
     <div id="countries" class="page">
@@ -264,43 +504,46 @@
 
     <div id="footballers" class="page">
         <h1>Favorite Footballers</h1>
-        <ul>
-            <li>Lionel Messi</li>
-            <li>Cristiano Ronaldo</li>
-            <li>Andres Iniesta</li>
-        </ul>
+        <p class="hint">Tap a player to see his story. Tap the background to go back.</p>
+        <div class="gallery" id="players-gallery"></div>
     </div>
 
     <div id="activities" class="page">
         <h1>Daily Activities</h1>
         <ul>
-            <li>this days i am learning web development at Khan Academy</li>
+            <li>These days I am learning web development at Khan Academy</li>
             <li>Learning HTML and CSS</li>
             <li>Playing football</li>
-            <li>going to gym</li>
-
+            <li>Going to the gym</li>
         </ul>
+        <h2>Latest thoughts</h2>
+        <div id="daily-thoughts"></div>
     </div>
 
-    <!-- بخش موزیک -->
+    <div id="thoughts" class="page">
+        <h1>My Thoughts</h1>
+        <div id="all-thoughts"></div>
+    </div>
+
     <div id="music" class="page">
         <h1>My Music</h1>
-        <p>The music I listen to every day:</p>
-        <ul>
-            <li>The Weeknd</li>
-            <li>Favorite song 2</li>
-            <li>Favorite song 3</li>
-        </ul>
+        <h2>Artists I love</h2>
+        <p class="hint">Tap an artist to read about him.</p>
+        <div class="gallery" id="singers-gallery"></div>
+        <h2>My playlist</h2>
+        <div id="playlist"></div>
     </div>
 
-    <!-- بخش دانشگاه -->
     <div id="university" class="page">
         <h1>My University</h1>
         <p>I am studying at University of the People.</p>
+        <a class="glass-photo single" href="https://www.uopeople.edu/" target="_blank">
             <img src="UOP.jpg" alt="University of the People">
-        <a href="https://www.uopeople.edu/" target="_blank">Visit University of the People
+            <div class="cap">
+                <div><b>University of the People</b><small>Visit website</small></div>
+                <span class="arrow">↗</span>
+            </div>
         </a>
-
     </div>
 
     <!-- نوار پایین -->
@@ -309,7 +552,7 @@
             <span class="orb"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Home
         </button>
         <button data-page="countries">
-            <span class="orb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18"/><path d="M12 3c-3 3-3 15 0 18"/></svg></span>Countries
+            <span class="orb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18"/><path d="M12 3c-3 3-3 15 0 18"/></svg></span>Places
         </button>
         <button data-page="footballers">
             <span class="orb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 8V3M15.5 10.5l5-1.5M14.2 14.5l3 4M9.8 14.5l-3 4M8.5 10.5l-5-1.5"/></svg></span>Players
@@ -317,31 +560,319 @@
         <button data-page="activities">
             <span class="orb"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Daily
         </button>
+        <button data-page="thoughts">
+            <span class="orb"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>Ideas
+        </button>
         <button data-page="music">
             <span class="orb"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>Music
         </button>
         <button data-page="university">
-            <span class="orb"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/><path d="M22 9v6"/></svg></span>Uni
+            <span class="orb"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></span>Uni
         </button>
     </nav>
 
+    <!-- کاسه‌ی غذا -->
+    <div id="bowl" aria-hidden="true">
+        <svg viewBox="0 0 74 40">
+            <ellipse cx="37" cy="14" rx="30" ry="8" fill="#d9d1be"/>
+            <circle cx="22" cy="11" r="3.2" fill="#8a5a3c"/>
+            <circle cx="31" cy="8.5" r="3.2" fill="#a0694a"/>
+            <circle cx="40" cy="10" r="3.2" fill="#8a5a3c"/>
+            <circle cx="49" cy="8.5" r="3.2" fill="#a0694a"/>
+            <circle cx="56" cy="12" r="3" fill="#8a5a3c"/>
+            <path d="M5 16 Q37 18 69 16 L62 34 Q37 40 12 34 Z" fill="#F3EDE0"/>
+            <path d="M18 24 Q37 28 56 24" stroke="#12203B" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"/>
+        </svg>
+    </div>
+
+    <!-- گربه -->
+    <div id="cat" aria-hidden="true">
+        <div class="bubble" id="cat-bubble"></div>
+        <div class="flip" id="cat-flip">
+            <svg viewBox="0 0 100 80">
+                <g class="body-bob">
+                    <path class="tail" d="M80 46 C96 44 99 28 89 20" fill="none" stroke="#F3EDE0" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M89 20 C87 18 86 17 85 16" fill="none" stroke="#12203B" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+
+                    <rect class="leg a" x="62" y="54" width="7" height="17" rx="3.5" fill="#D9D1BE"/>
+                    <rect class="leg b" x="71" y="54" width="7" height="17" rx="3.5" fill="#D9D1BE"/>
+
+                    <ellipse cx="56" cy="46" rx="27" ry="15" fill="#F3EDE0"/>
+                    <path d="M44 34 q4 6 0 12 M56 32 q4 7 0 14 M68 34 q4 6 0 12" stroke="#CFC7B2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+                    <rect class="leg b" x="36" y="54" width="7" height="17" rx="3.5" fill="#F3EDE0"/>
+                    <rect class="leg a" x="45" y="54" width="7" height="17" rx="3.5" fill="#F3EDE0"/>
+
+                    <g class="head">
+                        <path d="M13 32 L14 11 L26 24 Z" fill="#F3EDE0"/>
+                        <path d="M41 32 L40 11 L28 24 Z" fill="#F3EDE0"/>
+                        <path d="M16 27 L16.500 16 L23 24 Z" fill="#E4B5AE"/>
+                        <path d="M38 27 L37.500 16 L31 24 Z" fill="#E4B5AE"/>
+                        <circle cx="27" cy="40" r="16" fill="#F3EDE0"/>
+                        <path d="M23 26 v5 M27 25 v6 M31 26 v5" stroke="#CFC7B2" stroke-width="2" stroke-linecap="round"/>
+                        <ellipse class="eye" cx="20" cy="39" rx="2.8" ry="3.4" fill="#12203B"/>
+                        <ellipse class="eye" cx="34" cy="39" rx="2.8" ry="3.4" fill="#12203B"/>
+                        <circle cx="21" cy="37.800" r="1" fill="#fff"/>
+                        <circle cx="35" cy="37.800" r="1" fill="#fff"/>
+                        <ellipse cx="16" cy="45" rx="3.500" ry="2" fill="#E4B5AE" opacity="0.55"/>
+                        <ellipse cx="38" cy="45" rx="3.500" ry="2" fill="#E4B5AE" opacity="0.55"/>
+                        <path d="M25 44 L29 44 L27 46.500 Z" fill="#D88F8A"/>
+                        <path d="M27 46.500 v2 M27 48.500 q-3 3 -6 1 M27 48.500 q3 3 6 1" stroke="#12203B" stroke-width="1.200" fill="none" stroke-linecap="round"/>
+                        <path d="M5 42 L16 44 M5 47 L16 46 M49 42 L38 44 M49 47 L38 46" stroke="#BFB8A8" stroke-width="1" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+    </div>
+
     <script>
+        /* ============================================================
+           اینجا همه‌ی چیزهایی است که بعداً خودت آپدیت می‌کنی
+           ============================================================ */
+
+        const HOME = {
+            eyebrow: "Welcome to my world",
+            title: "Komail Haidary",
+            tagline: "Student · Web developer in the making · Dreamer",
+            facts: [
+                { k: "From", v: "Afghanistan" },
+                { k: "Studying at", v: "University of the People" },
+                { k: "Learning", v: "HTML & CSS" },
+                { k: "Favorite sport", v: "Football" }
+            ],
+            paragraphs: [
+                "Welcome to my personal website. I made it to share my thoughts and experiences with the world.",
+                "I am from Afghanistan, and I am studying at University of the People.",
+                "I am learning web development step by step, and I will keep updating this website as I grow."
+            ],
+            loves: ["Learning new things", "Reading books", "Playing football", "Watching movies", "Music"]
+        };
+
+        const THOUGHTS = [
+            { date: "2026-12-07", text: "Every small step in learning code makes me stronger. Mistakes are just lessons." },
+            { date: "2026-12-01", text: "Today I learned how to center things with CSS. It felt small, but it was a big win." }
+        ];
+
+        const MUSIC = [
+            // { title: "Song name", artist: "Artist name", file: "music/song1.mp3" },
+        ];
+
+        const SINGERS = [
+            {
+                name: "Drake", img: "images/drake.jpg",
+                info: "Drake, whose full name is Aubrey Drake Graham, was born in 1986 in Toronto, Canada. " +
+                      "He first became known as an actor in the TV series Degrassi. " +
+                      "His mixtape So Far Gone in 2009 started his music career. " +
+                      "He mixes rap and R&B, and his albums include Take Care, Views and Scorpion. " +
+                      "Songs like God's Plan made him one of the most streamed artists in the world. " +
+                      "He is also the co-founder of the label OVO Sound."
+            },
+            {
+                name: "The Weeknd", img: "images/theweeknd.jpg",
+                info: "The Weeknd is the stage name of Abel Tesfaye, born in 1990 in Toronto, Canada. " +
+                      "He became famous in 2011 with his mixtape House of Balloons. " +
+                      "His dark, atmospheric style mixes R&B, pop and electronic music. " +
+                      "Albums like Starboy and After Hours brought him worldwide success. " +
+                      "His song Blinding Lights became one of the biggest hits ever. " +
+                      "He performed at the Super Bowl halftime show in 2021."
+            },
+            {
+                name: "dvsn", img: "images/dvsn.jpg",
+                info: "dvsn (pronounced \"division\") is a Canadian R&B duo from Toronto. " +
+                      "It is made of the singer Daniel Daley and the producer Nineteen85. " +
+                      "They signed to OVO Sound, the label of Drake and Oliver El-Khatib. " +
+                      "Their debut album Sept. 5th came out in 2016. " +
+                      "Their music is smooth, emotional and late-night, with strong vocals. " +
+                      "Songs like The Line and Hallucinations are loved by R&B fans."
+            }
+        ];
+
+        const PLAYERS = [
+            {
+                name: "Cristiano Ronaldo", img: "images/ronaldo.jpg",
+                info: "Cristiano Ronaldo is a Portuguese forward born in 1985 on Madeira island. " +
+                      "He played for Sporting, Manchester United, Real Madrid, Juventus and Al Nassr. " +
+                      "He has won the Ballon d'Or five times and many Champions League titles. " +
+                      "He is the top scorer in the history of the Champions League and one of the top goalscorers ever. " +
+                      "He is famous for his work ethic, jumping and powerful shots."
+            },
+            {
+                name: "Eden Hazard", img: "images/hazard.jpg",
+                info: "Eden Hazard is a Belgian winger born in 1991. " +
+                      "He started at Lille in France and then became a star at Chelsea. " +
+                      "He won the Premier League twice and the Europa League with Chelsea. " +
+                      "In 2019 he moved to Real Madrid, but injuries slowed him down. " +
+                      "He was loved for his dribbling and smooth movement, and he retired in 2023."
+            },
+            {
+                name: "Federico Valverde", img: "images/valverde.jpg",
+                info: "Federico Valverde is a Uruguayan midfielder born in 1998. " +
+                      "He plays for Real Madrid and is nicknamed El Pajarito, the little bird. " +
+                      "He has huge energy and covers the whole pitch from box to box. " +
+                      "He is known for long-range shots and strong running with the ball. " +
+                      "He is also an important player for the Uruguay national team."
+            },
+            {
+                name: "Jude Bellingham", img: "images/bellingham.jpg",
+                info: "Jude Bellingham is an English midfielder born in 2003. " +
+                      "He started at Birmingham City and then moved to Borussia Dortmund. " +
+                      "In 2023 he joined Real Madrid and scored very quickly in La Liga. " +
+                      "He is strong, smart and confident, and he scores important goals. " +
+                      "He is one of the biggest young stars of England."
+            },
+            {
+                name: "Kylian Mbappé", img: "images/mbappe.jpg",
+                info: "Kylian Mbappé is a French forward born in 1998 near Paris. " +
+                      "He became famous at Monaco and then played for Paris Saint-Germain. " +
+                      "He won the World Cup with France in 2018 when he was only 19. " +
+                      "He joined Real Madrid in 2024. " +
+                      "He is known for incredible speed and finishing."
+            },
+            {
+                name: "Karim Benzema", img: "images/benzema.jpg",
+                info: "Karim Benzema is a French striker born in 1987 in Lyon. " +
+                      "He played for Lyon and then for Real Madrid for 14 years. " +
+                      "He won the Champions League five times with Real Madrid. " +
+                      "He won the Ballon d'Or in 2022. " +
+                      "He is loved for his clever movement, passing and calm finishing, and later he moved to Saudi Arabia."
+            },
+            {
+                name: "Arda Güler", img: "images/guler.jpg",
+                info: "Arda Güler is a Turkish attacking midfielder born in 2005. " +
+                      "He started at Fenerbahçe, where he showed amazing talent as a teenager. " +
+                      "In 2023 he joined Real Madrid. " +
+                      "He is left-footed and known for beautiful passes, vision and free kicks. " +
+                      "Many people think he can become a big star for Turkey and for Madrid."
+            }
+        ];
+
+        /* ============================================================
+           از اینجا به بعد لازم نیست چیزی عوض کنی
+           ============================================================ */
+
+        /* --- Home --- */
+        document.getElementById("home-eyebrow").textContent = HOME.eyebrow;
+        document.getElementById("home-title").textContent = HOME.title;
+        document.getElementById("home-tagline").textContent = HOME.tagline;
+
+        HOME.facts.forEach(function (f) {
+            const box = document.createElement("div");
+            box.className = "fact";
+            box.innerHTML = '<div class="k"></div><div class="v"></div>';
+            box.querySelector(".k").textContent = f.k;
+            box.querySelector(".v").textContent = f.v;
+            document.getElementById("home-facts").appendChild(box);
+        });
+        HOME.paragraphs.forEach(function (t) {
+            const p = document.createElement("p");
+            p.textContent = t;
+            document.getElementById("home-text").appendChild(p);
+        });
+        HOME.loves.forEach(function (t) {
+            const c = document.createElement("span");
+            c.className = "chip";
+            c.textContent = t;
+            document.getElementById("home-loves").appendChild(c);
+        });
+
+        /* --- افکار --- */
+        function renderThoughts(container, list) {
+            container.innerHTML = "";
+            if (list.length === 0) {
+                container.innerHTML = '<p class="hint">No thoughts yet.</p>';
+                return;
+            }
+            list.forEach(function (item) {
+                const box = document.createElement("div");
+                box.className = "thought";
+                const d = document.createElement("div");
+                d.className = "date"; d.textContent = item.date;
+                const t = document.createElement("div");
+                t.className = "text"; t.textContent = item.text;
+                box.appendChild(d); box.appendChild(t);
+                container.appendChild(box);
+            });
+        }
+        renderThoughts(document.getElementById("all-thoughts"), THOUGHTS);
+        renderThoughts(document.getElementById("daily-thoughts"), THOUGHTS.slice(0, 2));
+
+        /* --- موزیک --- */
+        const playlist = document.getElementById("playlist");
+        if (MUSIC.length === 0) {
+            playlist.innerHTML = '<p class="hint">My playlist is coming soon.</p>';
+        } else {
+            MUSIC.forEach(function (m) {
+                const box = document.createElement("div");
+                box.className = "track";
+                const title = document.createElement("div");
+                title.className = "title"; title.textContent = m.title;
+                const artist = document.createElement("div");
+                artist.className = "artist"; artist.textContent = m.artist;
+                const audio = document.createElement("audio");
+                audio.controls = true; audio.preload = "none"; audio.src = m.file;
+                audio.addEventListener("play", function () {
+                    document.querySelectorAll("audio").forEach(function (a) { if (a !== audio) a.pause(); });
+                });
+                box.appendChild(title); box.appendChild(artist); box.appendChild(audio);
+                playlist.appendChild(box);
+            });
+        }
+
+        /* --- گالری --- */
+        function buildGallery(containerId, items) {
+            const gallery = document.getElementById(containerId);
+            items.forEach(function (item) {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                const img = document.createElement("img");
+                img.className = "photo";
+                img.src = item.img;
+                img.alt = item.name;
+                img.onerror = function () {
+                    const fb = document.createElement("div");
+                    fb.className = "photo-fallback";
+                    fb.textContent = item.name.charAt(0);
+                    img.replaceWith(fb);
+                };
+
+                const name = document.createElement("div");
+                name.className = "name"; name.textContent = item.name;
+                const info = document.createElement("div");
+                info.className = "info"; info.textContent = item.info;
+
+                card.appendChild(img); card.appendChild(name); card.appendChild(info);
+
+                card.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    if (card.classList.contains("selected")) return;
+                    gallery.querySelectorAll(".card").forEach(function (c) { c.classList.remove("selected"); });
+                    card.classList.add("selected");
+                    gallery.classList.add("has-selection");
+                    card.scrollIntoView({ behavior: "smooth", block: "center" });
+                });
+                gallery.appendChild(card);
+            });
+            gallery.parentElement.addEventListener("click", function () {
+                gallery.classList.remove("has-selection");
+                gallery.querySelectorAll(".card").forEach(function (c) { c.classList.remove("selected"); });
+            });
+        }
+        buildGallery("players-gallery", PLAYERS);
+        buildGallery("singers-gallery", SINGERS);
+
         /* --- صفحه‌ی خوش‌آمدگویی --- */
         (function () {
             const welcomeScreen = document.getElementById("welcome-screen");
             let started = false;
-
             function startWelcomeTimer() {
                 if (started || !welcomeScreen) return;
                 started = true;
                 setTimeout(function () {
                     welcomeScreen.classList.add("fade-out");
-                    setTimeout(function () {
-                        welcomeScreen.classList.add("hidden");
-                    }, 850);
+                    setTimeout(function () { welcomeScreen.classList.add("hidden"); }, 850);
                 }, 3000);
             }
-
             if (document.readyState === "loading") {
                 document.addEventListener("DOMContentLoaded", startWelcomeTimer);
             } else {
@@ -354,56 +885,174 @@
         const buttons = document.querySelectorAll(".tab-bar button");
         const pages = document.querySelectorAll(".page");
 
+        function showPage(id) {
+            buttons.forEach(function (b) { b.classList.toggle("active", b.dataset.page === id); });
+            pages.forEach(function (p) { p.classList.toggle("active", p.id === id); });
+            window.scrollTo(0, 0);
+        }
         buttons.forEach(function (button) {
-            button.addEventListener("click", function () {
-                buttons.forEach(function (b) { b.classList.remove("active"); });
-                pages.forEach(function (p) { p.classList.remove("active"); });
-
-                button.classList.add("active");
-                document.getElementById(button.dataset.page).classList.add("active");
-                window.scrollTo(0, 0);
-            });
+            button.addEventListener("click", function () { showPage(button.dataset.page); });
+        });
+        document.querySelectorAll("[data-goto]").forEach(function (b) {
+            b.addEventListener("click", function () { showPage(b.dataset.goto); });
         });
 
-        /* --- جذب آیکون‌ها به ماوس یا انگشت --- */
+        /* --- جذب آیکون‌ها --- */
         const RANGE = 120;
-
         function magnet(x, y) {
             buttons.forEach(function (button) {
                 const orb = button.querySelector(".orb");
                 const rect = button.getBoundingClientRect();
                 const cx = rect.left + rect.width / 2;
-                const cy = rect.top + 8 + 22;
-                const dx = x - cx;
-                const dy = y - cy;
+                const cy = rect.top + 8 + 21;
+                const dx = x - cx, dy = y - cy;
                 const dist = Math.hypot(dx, dy);
-
                 if (dist < RANGE) {
                     const pull = 1 - dist / RANGE;
-                    orb.style.transform =
-                        "translate(" + dx * 0.4 * pull + "px," + dy * 0.4 * pull + "px) scale(" + (1 + pull * 0.35) + ")";
+                    orb.style.transform = "translate(" + dx * 0.4 * pull + "px," + dy * 0.4 * pull + "px) scale(" + (1 + pull * 0.35) + ")";
                 } else {
                     orb.style.transform = "";
                 }
             });
         }
-
         function resetMagnet() {
-            buttons.forEach(function (button) {
-                button.querySelector(".orb").style.transform = "";
-            });
+            buttons.forEach(function (b) { b.querySelector(".orb").style.transform = ""; });
         }
-
         document.addEventListener("mousemove", function (e) { magnet(e.clientX, e.clientY); });
         document.addEventListener("mouseleave", resetMagnet);
-
-        document.addEventListener("touchstart", function (e) {
-            magnet(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        document.addEventListener("touchmove", function (e) {
-            magnet(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
+        document.addEventListener("touchstart", function (e) { magnet(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        document.addEventListener("touchmove", function (e) { magnet(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
         document.addEventListener("touchend", resetMagnet);
+
+        /* --- صدای میو (ساخته‌شده با خود مرورگر، بدون فایل) --- */
+        let audioCtx = null;
+        function unlockAudio() {
+            if (audioCtx) return;
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+        }
+        document.addEventListener("pointerdown", unlockAudio, { once: true });
+        document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+
+        function meow() {
+            if (!audioCtx) return;
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(520, t);
+            osc.frequency.linearRampToValueAtTime(900, t + 0.18);
+            osc.frequency.linearRampToValueAtTime(620, t + 0.55);
+
+            filter.type = "bandpass";
+            filter.Q.value = 3;
+            filter.frequency.setValueAtTime(900, t);
+            filter.frequency.linearRampToValueAtTime(1800, t + 0.2);
+            filter.frequency.linearRampToValueAtTime(1000, t + 0.55);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.25, t + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+
+            osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(t); osc.stop(t + 0.65);
+        }
+
+        /* --- گربه: می‌گردد، به کاسه می‌رود، میو می‌کند و غذا می‌خورد --- */
+        (function () {
+            const cat = document.getElementById("cat");
+            const flip = document.getElementById("cat-flip");
+            const bubble = document.getElementById("cat-bubble");
+            const bowl = document.getElementById("bowl");
+            const W = 100, H = 80;
+            const SPEED = 75;
+
+            let x = window.innerWidth * 0.6, y = window.innerHeight * 0.4;
+            let tx = x, ty = y;
+            let facing = -1;               // -1 = چپ ، 1 = راست
+            let state = "wander";          // wander | toBowl | eating
+            let wanderLeft = 3;
+            let waitUntil = 0;
+            let eatUntil = 0;
+            let bubbleTimer = null;
+            let last = performance.now();
+
+            function say(text, ms) {
+                bubble.textContent = text;
+                bubble.classList.add("show");
+                clearTimeout(bubbleTimer);
+                bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, ms);
+            }
+
+            function pickTarget() {
+                tx = Math.random() * Math.max(10, window.innerWidth - W);
+                ty = Math.random() * Math.max(10, window.innerHeight - H - 130);
+            }
+
+            function bowlTarget() {
+                const r = bowl.getBoundingClientRect();
+                tx = r.left + r.width / 2 - 24;
+                ty = r.bottom - 70;
+            }
+
+            pickTarget();
+
+            function frame(now) {
+                const dt = Math.min((now - last) / 1000, 0.05);
+                last = now;
+
+                if (state === "eating") {
+                    if (now > eatUntil) {
+                        cat.classList.remove("eating");
+                        say("Yum! ♥", 1600);
+                        state = "wander";
+                        wanderLeft = 3 + Math.floor(Math.random() * 3);
+                        waitUntil = now + 1200;
+                        pickTarget();
+                    }
+                } else if (now < waitUntil) {
+                    cat.classList.add("resting");
+                } else {
+                    cat.classList.remove("resting");
+                    if (state === "toBowl") bowlTarget();
+
+                    const dx = tx - x, dy = ty - y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < 5) {
+                        if (state === "toBowl") {
+                            state = "eating";
+                            facing = -1;
+                            cat.classList.add("eating");
+                            say("Meow! 🐟", 2200);
+                            meow();
+                            eatUntil = now + 5000;
+                        } else {
+                            waitUntil = now + 1000 + Math.random() * 2000;
+                            wanderLeft--;
+                            if (wanderLeft <= 0) {
+                                state = "toBowl";
+                                say("Hungry... meow?", 2000);
+                            } else {
+                                pickTarget();
+                            }
+                        }
+                    } else {
+                        x += (dx / dist) * SPEED * dt;
+                        y += (dy / dist) * SPEED * dt;
+                        if (Math.abs(dx) > 2) facing = dx > 0 ? 1 : -1;
+                    }
+                }
+
+                cat.style.transform = "translate(" + x + "px," + y + "px)";
+                flip.style.transform = "scaleX(" + (facing === 1 ? -1 : 1) + ")";
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        })();
     </script>
 </body>
 </html>
